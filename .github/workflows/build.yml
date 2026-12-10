@@ -13,15 +13,15 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.2'
+          gradle-version: '8.9'
       - name: Build APK
         run: |
           if [ ! -f "build.gradle.kts" ] && [ ! -f "build.gradle" ]; then
             cd */
           fi
+          printf "android.useAndroidX=true\nandroid.enableJetifier=true\n" > gradle.properties
           gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug
           path: "**/app/build/outputs/apk/debug/app-debug.apk"
-          
